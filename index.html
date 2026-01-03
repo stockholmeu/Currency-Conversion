@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Конвертер валют</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+
+<div id="app">
+  <h2>Конвертер валют</h2>
+
+  <input v-model.number="amount" type="number" placeholder="Введите сумму">
+
+  <select v-model="fromCurrency">
+    <option v-for="c in currencies" :value="c">{{ c }}</option>
+  </select>
+
+  <select v-model="toCurrency">
+    <option v-for="c in currencies" :value="c">{{ c }}</option>
+  </select>
+
+  <p>Курс: {{ rate }}</p>
+  <h3>Результат: {{ convertedAmount.toFixed(2) }}</h3>
+</div>
+
+<script src="converter_code.js"></script>
+</body>
+</html>
